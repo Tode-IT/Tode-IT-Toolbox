@@ -196,6 +196,5 @@ rasdial "TodTech-VPN" "TODTECH\<unauthorized_user>" *
 | :--- | :--- | :--- |
 | `A general network error occurred` on domain join | Dual-homed server routing join traffic via `External_WAN` | Temporarily disable `External_WAN` during domain join, then re-enable. |
 | `0x80092013 CRYPT_E_REVOCATION_OFFLINE` on cert enrollment | Expired CRL or stopped IIS on `PKI-01` | Open `certsrv.msc` on `PKI-01` → **Revoked Certificates → Publish → New CRL**, restart `CertSvc`, and verify IIS Default Web Site is started. |
-| `GG_VPN_Users` not found in NPS | Object picker defaulting to local `VPN-01` | Click **Locations...** and change to **`TodTech.local`**. |
 | VPN connects but cannot resolve internal names | RRAS IPv4 adapter set to `External_WAN` | In `rrasmgmt.msc` → **Properties → IPv4**, set adapter to **`Internal_LAN`** and restart RRAS. |
 | Client SSTP fails with revocation server offline | External VLAN 30 client cannot reach internal `PKI-01` CRL | Publish CRL externally (production) or set `NoCertRevocationCheck = 1` under `SstpSvc\Parameters` (lab). |

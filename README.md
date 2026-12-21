@@ -10,7 +10,7 @@ This is my personal collection of production-style playbooks, PowerShell/Batch s
 * **[Windows Desktop](./Windows-Desktop)** – Silent app deployments (`.msi`/`.exe`), Autopilot hardware hashes, M365 auth resets, and OS fixes.
 * **[Networking](./Networking)** – UniFi Controller setup, VLAN segmentation, and guest Wi-Fi isolation playbooks.
 * **[Backup & DR](./Backup-and-DR)** – Veeam Backup & Replication disaster recovery playbooks.
-* **[Linux & Monitoring](./Linux-and-Monitoring)** – Ubuntu Server administration, Zabbix 8.0 LTS monitoring, SNMP network visibility, and Microsoft Entra OAuth2 alerting.
+* **[Linux](./Linux)** – Ubuntu Server administration, Zabbix 8.0 LTS monitoring, SNMP network visibility, and Microsoft Entra OAuth2 alerting.
 * **[CMD](./CMD)** – Legacy batch utilities for quick Windows desktop and server troubleshooting.
 
 ---

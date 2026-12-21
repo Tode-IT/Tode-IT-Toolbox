@@ -1,5 +1,4 @@
-
-Linux Server & Enterprise Infrastructure Monitoring (Ubuntu + Zabbix 8.0 LTS)
+# Linux Server & Enterprise Infrastructure Monitoring (Ubuntu + Zabbix 8.0 LTS)
 
 ## Overview
 This playbook documents the end-to-end deployment of **Zabbix 8.0 LTS** on **Ubuntu Server 26.04** (`ZBX-01`) for the `TodTech.local` infrastructure lab. It covers server monitoring via Zabbix Agent 2, network equipment visibility via SNMPv2c, a Service Desk operations wallboard, and modern **Microsoft 365 OAuth2 SMTP alerting** to a shared mailbox.

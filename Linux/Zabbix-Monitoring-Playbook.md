@@ -117,3 +117,46 @@ Because Microsoft 365 blocks legacy Basic Authentication for SMTP, alerting was 
 * **Key Troubleshooting Notes:**
   * *Quick reboots vs. ICMP threshold:* A 60–90 second AP reboot recovers faster than Zabbix's default 3-minute ICMP outage trigger; sustained disconnects are required to test alerting.
   * *Single-Tenant OAuth endpoints:* Single-tenant Entra ID apps require replacing `/common/` with `/<TENANT_ID>/` in both the Authorization and Token endpoint URLs.
+  * ---
+
+## 8. Server Hardening & Automated Database Backups (`ZBX-01`)
+
+### 8.1 SSH Key Authentication & Hardening
+Replaced password-based SSH access with Ed25519 key-based authentication and disabled root/password logins:
+
+1. **Key Generation & Deployment (Admin Workstation):**
+   * Generated an Ed25519 key pair (`ssh-keygen -t ed25519`) and appended the public key to `~/.ssh/authorized_keys` on `ZBX-01` (`chmod 700 ~/.ssh`, `chmod 600 ~/.ssh/authorized_keys`).
+2. **Enforce Key-Only SSH (`ZBX-01`):**
+   * Created `/etc/ssh/sshd_config.d/01-hardening.conf` (prefixed with `01-` so OpenSSH reads it *before* Ubuntu's default `50-cloud-init.conf`, since OpenSSH applies the first matching directive):
+     ```bash
+     PasswordAuthentication no
+     KbdInteractiveAuthentication no
+     PermitRootLogin no
+     PubkeyAuthentication yes
+     ```
+   * Validated syntax and reloaded SSH:
+     ```bash
+     sudo sshd -t && sudo systemctl reload ssh
+     ```
+   * Verified active effective settings:
+     ```bash
+     sudo sshd -T | grep -E "passwordauthentication|permitrootlogin"
+     # Expected: both return 'no'
+     ```
+
+### 8.2 Automated Nightly MariaDB Backups (`Bash` + `cron`)
+* Created `/var/backups/zabbix` to store compressed database dumps.
+* Deployed `/usr/local/bin/backup-zabbix-db.sh` (see `Linux/backup-zabbix-db.sh`) using `mysqldump --single-transaction` and `gzip`, with automatic 7-day retention cleanup.
+* Scheduled nightly execution at **02:00 AM** in root's `crontab`:
+  ```bash
+  0 2 * * * /usr/local/bin/backup-zabbix-db.sh
+  ```
+* Verified manual execution produced a valid compressed `.sql.gz` archive and confirmed the schedule with `sudo crontab -l`.
+
+### 8.3 Database Restore Procedure
+To recover the Zabbix database from a nightly backup:
+```bash
+sudo systemctl stop zabbix-server
+gunzip < /var/backups/zabbix/zabbix_db_<YYYY-MM-DD_HH-MM>.sql.gz | sudo mysql zabbix
+sudo systemctl start zabbix-server
+```

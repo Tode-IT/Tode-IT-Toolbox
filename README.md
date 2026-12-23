@@ -2,12 +2,14 @@
 
 This is my personal collection of production-style playbooks, PowerShell/Batch scripts, and troubleshooting guides used for daily IT operations and my home infrastructure lab (`TodTech.local`). I'm building this out as I work through my certifications and automate real-world sysadmin workflows.
 
+---
+
 ## 📂 What's Inside
 
 * **[Active Directory](./Active-Directory)** – User/group management scripts, inactive computer audits, and GPO playbooks.
-* **[Windows Server](./Windows-Server)** – Core infrastructure playbooks covering Domain Controllers (`DC-01`/`SRV-02`), ADCS/PKI, Remote Access VPN, RDS, and enterprise file shares.
-* **[M365 & Exchange](./M365)** – Mailbox permissions, calendar management, forwarding/transport rules, and Autopilot syntax.
-* **[Windows Desktop](./Windows-Desktop)** – Silent app deployments (`.msi`/`.exe`), Autopilot hardware hashes, M365 auth resets, and OS fixes.
+* **[Windows Server](./Windows-Server)** – Core infrastructure playbooks covering Domain Controllers (`DC-01` / `SRV-02`), ADCS/PKI, Remote Access VPN, RDS, and enterprise file shares.
+* **[M365 & Exchange](./M365)** – Hybrid Identity playbooks, mailbox permissions, calendar management, forwarding/transport rules, and Autopilot syntax.
+* **[Windows Desktop](./Windows-Desktop)** – Silent app deployments (`.msi` / `.exe`), Autopilot hardware hashes, M365 auth resets, and OS fixes.
 * **[Networking](./Networking)** – UniFi Controller setup, VLAN segmentation, and guest Wi-Fi isolation playbooks.
 * **[Backup & DR](./Backup-and-DR)** – Veeam Backup & Replication disaster recovery playbooks.
 * **[Linux](./Linux)** – Ubuntu Server administration, Zabbix 8.0 LTS monitoring, SNMP network visibility, and Microsoft Entra OAuth2 alerting.
